@@ -1,0 +1,28 @@
+<ActionBar class="action-bar">
+  <NavigationButton visibility="hidden"></NavigationButton>
+  <GridLayout columns="50, *">
+    <Label class="action-bar-title" text="Categorías" colSpan="2"></Label>
+    <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
+  </GridLayout>
+</ActionBar>
+
+<ScrollView>
+  <StackLayout class="browse-page">
+    <WrapLayout>
+      <Label
+        *ngFor="let category of categories"
+        class="browse-chip"
+        [class.browse-chip--active]="category === selected"
+        [text]="category"
+        (tap)="selectCategory(category)"
+      ></Label>
+    </WrapLayout>
+
+    <Label *ngIf="recipes.length === 0" class="browse-empty" text="No hay recetas en esta categoría."></Label>
+
+    <StackLayout *ngFor="let recipe of recipes" class="browse-item" (tap)="openRecipe(recipe)">
+      <Label class="browse-item__name" [text]="recipe.name"></Label>
+      <Label class="browse-item__summary" [text]="recipe.summary" textWrap="true"></Label>
+    </StackLayout>
+  </StackLayout>
+</ScrollView>

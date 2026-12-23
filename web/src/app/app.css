@@ -1,0 +1,105 @@
+.shell {
+  min-height: 100vh;
+}
+
+.topbar {
+  display: none;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: #c45c26;
+  color: #fff8ee;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.brand img, .drawer__brand img {
+  border-radius: 12px;
+}
+
+.menu-btn {
+  border: 0;
+  background: rgba(255, 255, 255, 0.16);
+  color: inherit;
+  border-radius: 999px;
+  padding: 8px 12px;
+}
+
+.drawer {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: 260px;
+  background: #fffaf3;
+  border-right: 1px solid #e4d5c3;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.drawer__brand {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.drawer__brand span {
+  color: #5c5146;
+  font-size: 14px;
+}
+
+.drawer nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.drawer a {
+  text-decoration: none;
+  padding: 10px 12px;
+  border-radius: 12px;
+}
+
+.drawer a.active,
+.drawer a:hover {
+  background: #f3e4d4;
+}
+
+.content {
+  margin-left: 260px;
+  padding: 32px;
+  max-width: 980px;
+}
+
+.backdrop {
+  display: none;
+}
+
+@media (max-width: 800px) {
+  .topbar { display: flex; }
+  .content { margin-left: 0; padding: 20px 16px 40px; }
+  .drawer {
+    transform: translateX(-105%);
+    transition: transform 180ms ease;
+    z-index: 30;
+    top: 60px;
+  }
+  .drawer--open { transform: translateX(0); }
+  .backdrop {
+    display: block;
+    position: fixed;
+    inset: 60px 0 0 0;
+    border: 0;
+    background: rgba(44, 36, 22, 0.35);
+    z-index: 25;
+  }
+}

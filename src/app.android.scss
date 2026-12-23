@@ -1,0 +1,19 @@
+@import 'app-common';
+
+// Sobrecarga de nombres: las mismas clases se ven distintas en Android.
+.action-bar {
+  background-color: #1f6b4a;
+  color: white;
+}
+
+.home-cta {
+  background-color: #1f6b4a;
+  border-radius: 4;
+}
+
+.home-featured,
+.browse-item,
+.search-item,
+.featured-item {
+  border-radius: 4;
+}

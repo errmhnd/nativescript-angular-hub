@@ -1,0 +1,19 @@
+@import 'app-common';
+
+// Sobrecarga de nombres: las mismas clases se ven distintas en iOS.
+.action-bar {
+  background-color: #c45c26;
+  color: white;
+}
+
+.home-cta {
+  background-color: #c45c26;
+  border-radius: 18;
+}
+
+.home-featured,
+.browse-item,
+.search-item,
+.featured-item {
+  border-radius: 18;
+}

@@ -1,0 +1,39 @@
+<ActionBar class="action-bar">
+  <NavigationButton text="Recetas" android.systemIcon="ic_menu_back" (tap)="goBack()"></NavigationButton>
+  <Label class="action-bar-title" [text]="recipe ? recipe.name : 'Receta'"></Label>
+</ActionBar>
+
+<ScrollView>
+  <StackLayout class="detail-page">
+    <StackLayout *ngIf="missing" class="detail-missing">
+      <Label text="No encontramos esa receta." textWrap="true"></Label>
+      <Button text="Volver al listado" (tap)="goBack()"></Button>
+    </StackLayout>
+
+    <StackLayout *ngIf="recipe">
+      <Label class="detail-category" [text]="recipe.category"></Label>
+      <Label class="detail-title" [text]="recipe.name" textWrap="true"></Label>
+      <Label
+        class="detail-meta"
+        [text]="recipe.minutes + ' min · ' + recipe.servings + ' porciones'"
+      ></Label>
+      <Label class="detail-summary" [text]="recipe.summary" textWrap="true"></Label>
+
+      <Label class="detail-heading" text="Ingredientes"></Label>
+      <Label
+        *ngFor="let ingredient of recipe.ingredients"
+        class="detail-line"
+        [text]="'• ' + ingredient"
+        textWrap="true"
+      ></Label>
+
+      <Label class="detail-heading" text="Preparación"></Label>
+      <Label
+        *ngFor="let step of recipe.steps; let i = index"
+        class="detail-line"
+        [text]="i + 1 + '. ' + step"
+        textWrap="true"
+      ></Label>
+    </StackLayout>
+  </StackLayout>
+</ScrollView>

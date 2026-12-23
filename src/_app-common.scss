@@ -1,0 +1,129 @@
+@import '@nativescript/theme/core';
+@import '@nativescript/theme/default';
+
+.fab {
+  font-family: 'Font Awesome 5 Brands', 'fa-brands-400';
+  font-weight: 400;
+}
+
+.fas {
+  font-family: 'Font Awesome 5 Free', 'fa-solid-900';
+  font-weight: 900;
+}
+
+.far {
+  font-family: 'Font Awesome 5 Free', 'fa-regular-400';
+  font-weight: 400;
+}
+
+.nt-drawer__header {
+  background-color: #c45c26;
+}
+
+.nt-drawer__header-image {
+  margin-top: 16;
+  margin-bottom: 8;
+  horizontal-align: center;
+}
+
+.nt-drawer__header-brand,
+.nt-drawer__header-footnote {
+  color: #fff8ee;
+  horizontal-align: center;
+}
+
+.home-page,
+.browse-page,
+.search-page,
+.featured-page,
+.settings-page {
+  padding: 16;
+  background-color: #f6f0e6;
+}
+
+.home-mark {
+  horizontal-align: center;
+  margin-top: 8;
+}
+
+.home-title,
+.settings-title {
+  color: #2c2416;
+  font-size: 26;
+  font-weight: bold;
+  horizontal-align: center;
+  margin-top: 8;
+}
+
+.home-copy,
+.home-hint,
+.settings-copy,
+.featured-intro,
+.browse-empty,
+.search-empty {
+  color: #5c5146;
+  font-size: 15;
+  margin-top: 8;
+}
+
+.home-cta {
+  margin-top: 16;
+  background-color: #c45c26;
+  color: white;
+}
+
+.home-section {
+  color: #1f6b4a;
+  font-size: 18;
+  font-weight: bold;
+  margin-top: 22;
+  margin-bottom: 8;
+}
+
+.home-featured,
+.browse-item,
+.search-item,
+.featured-item {
+  background-color: #fffaf3;
+  border-radius: 12;
+  padding: 12;
+  margin-bottom: 10;
+}
+
+.home-featured__name,
+.browse-item__name,
+.search-item__name,
+.featured-item__name {
+  color: #2c2416;
+  font-size: 17;
+  font-weight: bold;
+}
+
+.home-featured__summary,
+.browse-item__summary,
+.featured-item__summary,
+.search-item__meta,
+.settings-line {
+  color: #5c5146;
+  font-size: 14;
+  margin-top: 4;
+}
+
+.browse-chip {
+  background-color: #efe4d4;
+  color: #2c2416;
+  padding: 8 12;
+  margin: 0 8 8 0;
+  border-radius: 16;
+}
+
+.browse-chip--active {
+  background-color: #1f6b4a;
+  color: white;
+}
+
+.search-field {
+  margin: 12;
+  padding: 8;
+  background-color: white;
+}

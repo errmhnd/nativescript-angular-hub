@@ -1,0 +1,21 @@
+<ActionBar class="action-bar">
+  <NavigationButton visibility="hidden"></NavigationButton>
+  <GridLayout columns="50, *">
+    <Label class="action-bar-title" text="Ajustes" colSpan="2"></Label>
+    <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
+  </GridLayout>
+</ActionBar>
+
+<ScrollView>
+  <StackLayout class="settings-page">
+    <Label class="settings-title" text="Sabores de casa"></Label>
+    <Label
+      class="settings-copy"
+      text="Aplicación NativeScript con Angular, basada en el template de navegación con side drawer. El mismo cuaderno de recetas también corre en la versión web."
+      textWrap="true"
+    ></Label>
+    <Label class="settings-line" [text]="'Recetas cargadas: ' + recipeCount"></Label>
+    <Label class="settings-line" [text]="'Plataforma: ' + platform"></Label>
+    <Label class="settings-line" [text]="'Dispositivo: ' + deviceLabel"></Label>
+  </StackLayout>
+</ScrollView>

@@ -1,0 +1,33 @@
+<ActionBar class="action-bar">
+  <NavigationButton visibility="hidden"></NavigationButton>
+  <GridLayout columns="50, *">
+    <Label class="action-bar-title" text="Buscar" colSpan="2"></Label>
+    <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
+  </GridLayout>
+</ActionBar>
+
+<GridLayout rows="auto, *">
+  <TextField
+    row="0"
+    class="search-field"
+    hint="Busca por nombre, ingrediente o categoría"
+    [text]="query"
+    (textChange)="onQueryChange($event.value)"
+  ></TextField>
+
+  <ScrollView row="1">
+    <StackLayout class="search-page">
+      <Label
+        *ngIf="results.length === 0"
+        class="search-empty"
+        text="No hay coincidencias. Prueba con “coco”, “frijol” o “café”."
+        textWrap="true"
+      ></Label>
+
+      <StackLayout *ngFor="let recipe of results" class="search-item" (tap)="openRecipe(recipe)">
+        <Label class="search-item__name" [text]="recipe.name"></Label>
+        <Label class="search-item__meta" [text]="recipe.category + ' · ' + recipe.minutes + ' min'"></Label>
+      </StackLayout>
+    </StackLayout>
+  </ScrollView>
+</GridLayout>

@@ -1,0 +1,27 @@
+<ActionBar class="action-bar">
+  <NavigationButton visibility="hidden"></NavigationButton>
+  <GridLayout columns="50, *">
+    <Label class="action-bar-title" text="Inicio" colSpan="2"></Label>
+    <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
+  </GridLayout>
+</ActionBar>
+
+<ScrollView>
+  <StackLayout class="home-page">
+    <Image class="home-mark" src="res://sabores_mark" width="88" height="88"></Image>
+    <Label class="home-title" text="Sabores de casa"></Label>
+    <Label class="home-copy" [text]="welcome" textWrap="true"></Label>
+    <Label class="home-hint" [text]="platformHint" textWrap="true"></Label>
+    <Button class="home-cta" text="Ver todas las recetas" (tap)="openRecipes()"></Button>
+
+    <Label class="home-section" text="Para empezar hoy"></Label>
+    <StackLayout
+      *ngFor="let recipe of featured"
+      class="home-featured"
+      (tap)="openRecipe(recipe)"
+    >
+      <Label class="home-featured__name" [text]="recipe.name"></Label>
+      <Label class="home-featured__summary" [text]="recipe.summary" textWrap="true"></Label>
+    </StackLayout>
+  </StackLayout>
+</ScrollView>

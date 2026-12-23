@@ -1,0 +1,17 @@
+<ActionBar class="action-bar">
+  <NavigationButton visibility="hidden"></NavigationButton>
+  <GridLayout columns="50, *">
+    <Label class="action-bar-title" text="Destacadas" colSpan="2"></Label>
+    <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
+  </GridLayout>
+</ActionBar>
+
+<ScrollView>
+  <StackLayout class="featured-page">
+    <Label class="featured-intro" text="Las recetas que más se piden en la mesa de la casa." textWrap="true"></Label>
+    <StackLayout *ngFor="let recipe of recipes" class="featured-item" (tap)="openRecipe(recipe)">
+      <Label class="featured-item__name" [text]="recipe.name"></Label>
+      <Label class="featured-item__summary" [text]="recipe.summary" textWrap="true"></Label>
+    </StackLayout>
+  </StackLayout>
+</ScrollView>

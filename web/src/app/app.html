@@ -1,0 +1,35 @@
+<div class="shell">
+  <header class="topbar">
+    <button class="menu-btn" type="button" (click)="toggleMenu()" [attr.aria-expanded]="menuOpen" aria-controls="side-nav">
+      {{ menuOpen ? 'Cerrar' : 'Menú' }}
+    </button>
+    <a routerLink="/home" class="brand" (click)="closeMenu()">
+      <img src="icon.png" alt="" width="36" height="36">
+      <span>Sabores de casa</span>
+    </a>
+  </header>
+
+  <aside id="side-nav" class="drawer" [class.drawer--open]="menuOpen">
+    <div class="drawer__brand">
+      <img src="icon.png" alt="Ícono de Sabores de casa" width="64" height="64">
+      <strong>Sabores de casa</strong>
+      <span>{{ recipeCount }} recetas en el cuaderno</span>
+    </div>
+    <nav>
+      <a routerLink="/home" routerLinkActive="active" (click)="closeMenu()">Inicio</a>
+      <a routerLink="/recipes" routerLinkActive="active" (click)="closeMenu()">Recetas</a>
+      <a routerLink="/browse" routerLinkActive="active" (click)="closeMenu()">Categorías</a>
+      <a routerLink="/search" routerLinkActive="active" (click)="closeMenu()">Buscar</a>
+      <a routerLink="/featured" routerLinkActive="active" (click)="closeMenu()">Destacadas</a>
+      <a routerLink="/settings" routerLinkActive="active" (click)="closeMenu()">Ajustes</a>
+    </nav>
+  </aside>
+
+  @if (menuOpen) {
+    <button class="backdrop" type="button" aria-label="Cerrar menú" (click)="closeMenu()"></button>
+  }
+
+  <main class="content">
+    <router-outlet />
+  </main>
+</div>

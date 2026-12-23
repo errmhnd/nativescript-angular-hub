@@ -1,0 +1,32 @@
+<ActionBar class="action-bar">
+  <NavigationButton visibility="hidden"></NavigationButton>
+  <GridLayout columns="50, *">
+    <Label class="action-bar-title" text="Recetas" colSpan="2"></Label>
+    <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
+  </GridLayout>
+</ActionBar>
+
+<ScrollView>
+  <StackLayout class="recipe-page">
+    <Label class="recipe-kicker" text="Cuaderno de cocina"></Label>
+    <Label class="recipe-title" text="Recetas de casa" textWrap="true"></Label>
+    <Label class="recipe-note" [text]="platformNote" textWrap="true"></Label>
+
+    <StackLayout *ngIf="recipes.length === 0" class="recipe-empty">
+      <Label text="Todavía no hay recetas en el cuaderno." textWrap="true"></Label>
+    </StackLayout>
+
+    <StackLayout
+      *ngFor="let recipe of recipes"
+      class="recipe-card"
+      (tap)="openRecipe(recipe)"
+    >
+      <Label class="recipe-card__name" [text]="recipe.name" textWrap="true"></Label>
+      <Label
+        class="recipe-card__meta"
+        [text]="recipe.category + ' · ' + recipe.minutes + ' min · ' + recipe.servings + ' porciones'"
+      ></Label>
+      <Label class="recipe-card__summary" [text]="recipe.summary" textWrap="true"></Label>
+    </StackLayout>
+  </StackLayout>
+</ScrollView>

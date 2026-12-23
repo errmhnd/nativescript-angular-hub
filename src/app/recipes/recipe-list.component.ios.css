@@ -1,0 +1,20 @@
+/* Sobrecarga de nombres para iOS: mismos selectores, valores propios de la plataforma. */
+.recipe-page {
+  padding: 20;
+  background-color: #f8f1ea;
+}
+
+.recipe-card {
+  background-color: #fffdf9;
+  border-radius: 18;
+  padding: 16;
+  margin-bottom: 14;
+}
+
+.recipe-card__meta {
+  color: #c45c26;
+}
+
+.recipe-title {
+  font-size: 28;
+}

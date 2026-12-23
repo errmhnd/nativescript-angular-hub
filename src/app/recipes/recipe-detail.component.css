@@ -1,0 +1,37 @@
+.detail-page {
+  padding: 16;
+  background-color: #f6f0e6;
+}
+
+.detail-category {
+  color: #c45c26;
+  font-size: 13;
+  font-weight: bold;
+}
+
+.detail-title {
+  color: #2c2416;
+  font-size: 26;
+  font-weight: bold;
+  margin-top: 4;
+}
+
+.detail-meta,
+.detail-summary,
+.detail-line {
+  color: #5c5146;
+  font-size: 15;
+  margin-top: 8;
+}
+
+.detail-heading {
+  color: #1f6b4a;
+  font-size: 18;
+  font-weight: bold;
+  margin-top: 18;
+  margin-bottom: 4;
+}
+
+.detail-missing {
+  padding: 24;
+}
